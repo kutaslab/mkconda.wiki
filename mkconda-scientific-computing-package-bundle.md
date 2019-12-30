@@ -1,6 +1,6 @@
 ## What is a "package bundle" and why?
 
-Because for scientific omputing there are ...
+Because for scientific computing there are ...
 
 * **Programming languages**
 
