@@ -49,6 +49,8 @@ Conda enviroments work the same way. Just as new rooms may be added onto a house
 
 mckonda is a conda package that contains a set of other conda packages.
 
+Why a package of packages instead of just installing each package one by one into an enviroment? Installing packages one at a time only ensures the new package is compatible to with those already in place. When many packages are installed incrementally, it may be and often is impossible to resolve dependencies for packages later in the sequence. Installing the packages as a bundle allows the solver to check the dependencies for everything together.
+
 Installing mkconda into an empty conda environment furnishes the environment with Python and R and a small but powerful stack of general purpose scientific computing packages for each language (numpy, scipy, statsmodels, jupyter, fitgrid; tidyverse, lme4, lmerTest) and special purpose Kutas lab software (mkpy).
 
 The conda installer finds and fetches the compatible package-version-builds binaries so everything runs when the environment is active and the results are reproducible and because the binary executables in the environment are frozen and documented.
