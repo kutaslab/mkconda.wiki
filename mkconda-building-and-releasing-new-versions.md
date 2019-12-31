@@ -1,14 +1,22 @@
-## To build and test
+## To build and test on TravisCI
 
 In the local mkconda repo on a working (not master) branch ...
 
-. wipe previous builds like so: `git rm ./conda/conda-bld/linux-64/mkconda*.tar.bz2`
+- run `make mkconda` and monitor for trouble, this is slow.
 
-. run `make mkconda` and monitor for trouble.
+- confirm that
 
-. confirm the versioned package tarball mkconda-blablah.tar.bz2 landed in `./conda/conda-bld/linux-64/`
+  - there is one package tarball for the current version `mkconda-VERSION-blahblah.tar.bz2` in `./conda/conda-bld/linux-64/` directory: `ls ./conda/conda-bld/linux-64/mkconda*.tar.bz`
 
-. git commit and make sure the new tarball was added to the git repo
+  - it is staged to be added to the git repo: `git status`
+
+- confirm there are no previous versions of the `mkconda*tar.bz2` tarballs in the repo
+
+   `git ls-files *mkconda*.tar.bz2`
+
+   (if so remove them with `git rm <filename>`)
+
+. git commit and make sure the new tarball was added to the git repo: `git ls-files`
 
 . git push origin 
 
