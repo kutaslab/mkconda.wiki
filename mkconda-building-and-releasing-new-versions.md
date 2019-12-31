@@ -38,9 +38,12 @@ Release versions must be N.N.N for the Major.Minor.Patch semantic versioning.
 
 For TravisCI, the mkconda metapackage tar.bz2 is prebuilt in `/tmp/mkconda` on the local machine b.c. the dependency resolution during `conda build` and `conda create` is slow and TravisCI may time out.
 
-The steps roughly mimic TravisCI
+The steps in `scripts/create.sh` sort of mimic TravisCI
 
-1. set up and activate minimal env for conda building (`/tmp/mkconda/build_env`)
-2. `conda build conda`
+- set up and activate minimal env for conda building (`/tmp/mkconda/build_env`)
+- build the linux-64 conda package, roughly `conda build conda` the mkconda metapackage from the conda `meta.yaml`. This what may timeout on TravisCI.
+- populate a new conda env with mkconda (only), roughly `conda create --name run_env mkconda`
+4. snapshot the specific packages to a file with `conda list --explicit`
+5. paste the fresh tarball from `/tmp/conda/conda-bld` back into local for loading into the repo where Travis can find it.
 
-The pre-build steps are  `scripts/create.sh`
+Now the repo has the the tarball and explicit environment. Travis can reconstruct the explicit environment quickly, if all goes well, the tarball is converted for other platforms. For versions released on github tagged vN.N.N the packages are uploaded to Anaconda Cloud kutaslab/mkconda.
