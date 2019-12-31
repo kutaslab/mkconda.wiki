@@ -2,13 +2,17 @@
 
 In the local mkconda repo on a working (not master) branch ...
 
-1. run `make mkconda` and monitor for trouble.
+. wipe previous builds like so: `git rm ./conda/conda-bld/linux-64/mkconda*.tar.bz2`
 
-2. git commit 
+. run `make mkconda` and monitor for trouble.
 
-3. git push origin 
+. confirm the versioned package tarball mkconda-blablah.tar.bz2 landed in `./conda/conda-bld/linux-64/`
 
-4. monitor the TravisCI build for trouble
+. git commit and make sure the new tarball was added to the git repo
+
+. git push origin 
+
+. monitor the TravisCI build for trouble
 
 ## To release 
 
